@@ -22,6 +22,14 @@ jwt:
   refreshExpiration: 604800000    # refresh: 7 дней
 
 server:
+  port: ${HTTPS_PORT:8443}
+  ssl:
+    enabled: true
+    key-store: ${TLS_KEY_STORE:file:./tls/garden-server.p12}
+    key-store-type: PKCS12
+    key-store-password: ${TLS_KEY_STORE_PASSWORD}
+    key-alias: garden-lab6
+    enabled-protocols: TLSv1.3,TLSv1.2
   error:
     # В ответах об ошибках не показываем текст исключений и стек-трейсы
     include-message: never
